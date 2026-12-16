@@ -3,98 +3,78 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Maskot 3D - Maskot Matcha Kocok</title>
-  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
+  <title>Maskot 3D</title>
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
   <style>
     * {
-      box-sizing: border-box;
       margin: 0;
       padding: 0;
+      box-sizing: border-box;
     }
 
-    body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: #f4f6f5;
-      color: #18181b;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      padding: 24px 16px;
-    }
-
-    header {
-      text-align: center;
-      margin-bottom: 12px;
-    }
-
-    h1 {
-      font-size: clamp(1.5rem, 3vw, 2.25rem);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    .viewer-wrapper {
+    html, body {
       width: 100%;
-      max-width: 960px;
-      height: 70vh;
-      min-height: 420px;
-      background-color: #ffffff;
-      border-radius: 16px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      height: 100%;
       overflow: hidden;
-      position: relative;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at center, #ffffff 0%, #e4e8ec 100%);
+      color: #18181b;
     }
 
     model-viewer {
-      width: 100%;
-      height: 100%;
+      width: 100vw;
+      height: 100vh;
+      display: block;
       --poster-color: transparent;
     }
 
-    .hint {
-      position: absolute;
-      bottom: 12px;
+    .title-overlay {
+      position: fixed;
+      top: 20px;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(24, 24, 27, 0.72);
-      color: #ffffff;
-      font-size: 0.8rem;
-      padding: 6px 12px;
-      border-radius: 999px;
+      z-index: 10;
+      text-align: center;
       pointer-events: none;
-      white-space: nowrap;
     }
 
-    footer {
+    .title-overlay h1 {
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 700;
+      color: #18181b;
+    }
+
+    .footer-overlay {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
       text-align: center;
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       color: #52525b;
-      margin-top: 14px;
+      white-space: nowrap;
+      pointer-events: none;
     }
   </style>
 </head>
 <body>
-  <header>
+  <div class="title-overlay">
     <h1>Maskot Matcha Kocok</h1>
-  </header>
+  </div>
 
-  <main class="viewer-wrapper">
-    <model-viewer
-      src="a8d2f6df9075f94e295005214ad7db0a (1).glb"
-      alt="Model 3D Maskot Matcha Kocok"
-      camera-controls
-      auto-rotate
-      shadow-intensity="1"
-      environment-image="neutral"
-      loading="eager">
-    </model-viewer>
-    <div class="hint">Seret untuk memutar · Scroll/cubit untuk memperbesar</div>
-  </main>
+  <model-viewer
+    src="a8d2f6df9075f94e295005214ad7db0a (1).glb"
+    alt="Maskot 3D"
+    camera-controls
+    auto-rotate
+    shadow-intensity="1"
+    environment-image="neutral"
+    exposure="1">
+  </model-viewer>
 
-  <footer>
+  <div class="footer-overlay">
     Dibuat dengan AI: Hunyuan 3D. Tugas kuliah, bukan untuk dijual.
-  </footer>
+  </div>
 </body>
 </html>
