@@ -1,80 +1,24 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Maskot 3D</title>
-  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html, body {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at center, #ffffff 0%, #e4e8ec 100%);
-      color: #18181b;
-    }
-
-    model-viewer {
-      width: 100vw;
-      height: 100vh;
-      display: block;
-      --poster-color: transparent;
-    }
-
-    .title-overlay {
-      position: fixed;
-      top: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 10;
-      text-align: center;
-      pointer-events: none;
-    }
-
-    .title-overlay h1 {
-      font-size: clamp(1.4rem, 3vw, 2rem);
-      font-weight: 700;
-      color: #18181b;
-    }
-
-    .footer-overlay {
-      position: fixed;
-      bottom: 16px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 10;
-      text-align: center;
-      font-size: 0.85rem;
-      color: #52525b;
-      white-space: nowrap;
-      pointer-events: none;
-    }
+    body { margin: 0; font-family: sans-serif; text-align: center; background: #f4f4f4; }
+    model-viewer { position: relative; width: 100%; height: 75vh; }
+    .tombol-ar { position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%);
+      padding: 12px 22px; border: 0; border-radius: 24px; background: #0284c7; color: #fff; font-size: 16px; }
   </style>
 </head>
 <body>
-  <div class="title-overlay">
-    <h1>Maskot Matcha Kocok</h1>
-  </div>
-
-  <model-viewer
-    src="a8d2f6df9075f94e295005214ad7db0a (1).glb"
-    alt="Maskot 3D"
-    camera-controls
-    auto-rotate
-    shadow-intensity="1"
-    environment-image="neutral"
-    exposure="1">
+  <h1>Maskot Nama UMKM</h1>
+  <model-viewer src="maskot-3d.glb" alt="Maskot 3D Nama UMKM"
+    ar ar-modes="webxr scene-viewer quick-look"
+    camera-controls touch-action="pan-y" auto-rotate shadow-intensity="1">
+    <button slot="ar-button" class="tombol-ar">Lihat di ruanganmu</button>
   </model-viewer>
-
-  <div class="footer-overlay">
-    Dibuat dengan AI: Hunyuan 3D. Tugas kuliah, bukan untuk dijual.
-  </div>
+  <p>Dibuat dengan AI: TRELLIS.2. Tugas kuliah, bukan untuk dijual.</p>
 </body>
 </html>
